@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Air Quality Predictor</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.11.0/dist/tf.min.js"></script>
+</head>
+<body>
+    <div class="background-overlay"></div>
+
+    <header>
+        <h1>🌍 AI Air Quality Predictor</h1>
+        <p>Predict pollution levels using machine learning</p>
+    </header>
+
+    <main>
+        <section class="search-section">
+            <form id="search-form">
+                <input type="text" id="city-input" placeholder="Enter City, Country (e.g., Delhi, India)" required>
+                <button type="submit">Predict AQI</button>
+            </form>
+        </section>
+
+        <div class="loader" id="loader"></div>
+
+        <section id="results-container" class="hidden">
+            <div class="result-card">
+                <h2 id="location-name">Location</h2>
+                <div class="aqi-display">
+                    <span class="aqi-value" id="aqi-value">--</span>
+                    <span class="aqi-status" id="aqi-status">Status</span>
+                </div>
+                <div class="pollutants">
+                    <h3>Current Pollutants (µg/m³)</h3>
+                    <div class="pollutant-grid">
+                        <div class="pollutant-item"><strong>PM2.5:</strong> <span id="pm25">--</span></div>
+                        <div class="pollutant-item"><strong>PM10:</strong> <span id="pm10">--</span></div>
+                        <div class="pollutant-item"><strong>NO₂:</strong> <span id="no2">--</span></div>
+                        <div class="pollutant-item"><strong>SO₂:</strong> <span id="so2">--</span></div>
+                        <div class="pollutant-item"><strong>O₃:</strong> <span id="o3">--</span></div>
+                        <div class="pollutant-item"><strong>CO:</strong> <span id="co">--</span></div>
+                    </div>
+                </div>
+                <div id="ml-prediction" class="ml-card hidden">
+                    <h3>🤖 ML Prediction for Tomorrow</h3>
+                    <p>Predicted AQI: <span class="aqi-cell" id="predicted-aqi">--</span> (<span id="predicted-status">--</span>)</p>
+                    <p>Confidence: <span id="confidence">--</span>%</p>
+                </div>
+            </div>
+
+            <div class="daily-table-container">
+                <h3>📅 7-Day AQI Forecast Table</h3>
+                <table id="daily-table">
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>AQI</th>
+                            <th>Status</th>
+                            <th>ML Prediction</th>
+                        </tr>
+                    </thead>
+                    <tbody id="daily-table-body">
+                        <!-- Will be filled by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <h2>🌎 Interactive Pollution Map</h2>
+            <div id="map"></div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Data powered by <a href="https://openweathermap.org/" target="_blank">OpenWeatherMap</a> | ML with <a href="https://www.tensorflow.org/js" target="_blank">TensorFlow.js</a></p>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

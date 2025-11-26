@@ -1,0 +1,274 @@
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #3498db;
+    --background-color: #f4f7f6;
+    --card-background: rgba(255, 255, 255, 0.9);
+    --text-color: #333;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+    /* AQI Colors */
+    --aqi-good: #00e400;
+    --aqi-moderate: #ffff00;
+    --aqi-unhealthy-sensitive: #ff7e00;
+    --aqi-unhealthy: #ff0000;
+    --aqi-very-unhealthy: #8f3f97;
+    --aqi-hazardous: #7e0023;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: url('pollution-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 100vh;
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+}
+
+header {
+    background-color: rgba(44, 62, 80, 0.9);
+    color: white;
+    padding: 2rem 1rem;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+header h1 {
+    margin: 0;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0.5rem 0 0;
+    opacity: 0.9;
+}
+
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.search-section {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#search-form {
+    display: flex;
+    width: 100%;
+    max-width: 500px;
+    box-shadow: var(--shadow);
+}
+
+#city-input {
+    flex-grow: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px 0 0 5px;
+    font-size: 1rem;
+}
+
+#search-form button {
+    padding: 0.8rem 1.5rem;
+    border: none;
+    background-color: var(--secondary-color);
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 0 5px 5px 0;
+    transition: background-color 0.3s;
+}
+
+#search-form button:hover {
+    background-color: #2980b9;
+}
+
+.hidden {
+    display: none;
+}
+
+.loader {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid var(--secondary-color);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    animation: spin 1s linear infinite;
+    margin: 2rem auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.result-card {
+    background-color: var(--card-background);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(5px);
+}
+
+.result-card.aqi-good { border-top: 5px solid var(--aqi-good); }
+.result-card.aqi-moderate { border-top: 5px solid var(--aqi-moderate); }
+.result-card.aqi-unhealthy-sensitive { border-top: 5px solid var(--aqi-unhealthy-sensitive); }
+.result-card.aqi-unhealthy { border-top: 5px solid var(--aqi-unhealthy); }
+.result-card.aqi-very-unhealthy { border-top: 5px solid var(--aqi-very-unhealthy); }
+.result-card.aqi-hazardous { border-top: 5px solid var(--aqi-hazardous); }
+
+.result-card h2 {
+    margin-top: 0;
+    font-weight: 600;
+}
+
+.aqi-display {
+    margin: 1.5rem 0;
+}
+
+.aqi-value {
+    font-size: 5rem;
+    font-weight: 700;
+    display: block;
+}
+
+.aqi-status {
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.pollutants h3 {
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.pollutant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    text-align: left;
+}
+
+.pollutant-item {
+    background-color: rgba(255, 255, 255, 0.7);
+    padding: 0.8rem;
+    border-radius: 5px;
+}
+
+.ml-card {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 5px;
+    border-left: 4px solid var(--secondary-color);
+}
+
+.visualizations {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.chart-container {
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(5px);
+}
+
+.chart-container h2 {
+    margin-top: 0;
+    color: var(--primary-color);
+}
+
+.map-section h2 {
+    text-align: center;
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+#map {
+    height: 500px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    background-color: var(--card-background);
+}
+
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    background-color: rgba(44, 62, 80, 0.9);
+    color: white;
+}
+
+footer a {
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+
+@media (min-width: 768px) {
+    .visualizations {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* Daily table styles */
+.daily-table-container {
+    margin-top: 2rem;
+    background-color: var(--card-background);
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(5px);
+}
+
+#daily-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+#daily-table th, #daily-table td {
+    padding: 0.75rem;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+}
+
+#daily-table th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+#daily-table tr:nth-child(even) {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+#daily-table tr:hover {
+    background-color: rgba(255, 255, 255, 0.7);
+}
+
+.aqi-cell {
+    padding: 0.5rem;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+}
